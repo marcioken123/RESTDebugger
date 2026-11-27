@@ -92,7 +92,7 @@ class constructor TLog.Create;
 begin
   OnGetDescModulo := nil;
   OnGetDescControl := nil;
-  FUltimaMessagem := '';
+  FUltimaMessagem := EmptyStr;
   FTimeUltimaMensagem := 0;
 end;
 

@@ -1,16 +1,16 @@
-unit controller.MainForm;
+ï»¿unit controller.MainForm;
 
 interface
 
 uses
-  // Importe a unit onde o Tfrm_Main original está declarado
-  uMain_frm, System.SysUtils, System.Classes, Winapi.Windows,
+  // Importe a unit onde o TfrmRestDebugger original estï¿½ declarado
+  ufrmRestDebugger, System.SysUtils, System.Classes, Winapi.Windows,
   provider.MRUList, provider.SettingsList, provider.Types, REST.Client,
   FMX.Edit;
 
 type
-  // Declaração do Class Helper
-  TfrmMainHelper = class helper for Tfrm_Main
+  // Declaraï¿½ï¿½o do Class Helper
+  TfrmMainHelper = class helper for TfrmRestDebugger
   public
     { Private declarations }
     procedure DoClearRequest;
@@ -51,16 +51,16 @@ type
 implementation
 
 uses
-  System.JSON, provider.Consts, REST.Types, ufrmCustomHeaderDlg,
+  System.JSON, provider.Consts, REST.Types, ufrmRequestParams,
   System.UITypes, ufrmoauth1, ufrmoauth2, FMX.Dialogs, REST.Consts,
   System.Net.URLClient, System.UIConsts, System.Types, ufrmWait, FMX.Grid,
   untLog;
 
 procedure TfrmMainHelper.DoClearRequest;
 begin
-  frm_Main.EditRootElement.Text := EmptyStr;
-  frm_Main.FRESTParams.ResetToDefaults;
-  frm_Main.DoPushRequestParamsToControls;
+  frmRestDebugger.EditRootElement.Text := EmptyStr;
+  frmRestDebugger.FRESTParams.ResetToDefaults;
+  frmRestDebugger.DoPushRequestParamsToControls;
 end;
 
 procedure TfrmMainHelper.FillReponseContentMemo;
@@ -69,15 +69,15 @@ begin
   TThread.Synchronize(nil, procedure
     procedure SetLabel(const AValue: string);
     begin
-      frm_Main.LabelJson.Text := AValue;
-      frm_Main.LabelJsonTab.Text := AValue;
+      frmRestDebugger.LabelJson.Text := AValue;
+      frmRestDebugger.LabelJsonTab.Text := AValue;
     end;
   var
     LJson: TJSONValue;
     LIntf: IRESTResponseJSON;
     S: string;
   begin
-    LJson := frm_Main.RESTResponse.JSONValue;
+    LJson := frmRestDebugger.RESTResponse.JSONValue;
 
     if Assigned(LJson) then
     begin
@@ -87,16 +87,16 @@ begin
         S := Copy(S, 1, 200000) + ' ...';
 
       //memo_ResponseBody.Lines.Text := S;
-      frm_Main.memo_ResponseBody.Lines.Add(S);
+      frmRestDebugger.memo_ResponseBody.Lines.Add(S);
 
       SetLabel(RSContentIsValidJSON);
     end
     else
     begin
-      LIntf := frm_Main.RESTREsponse;
+      LIntf := frmRestDebugger.RESTREsponse;
       // pure text
       //memo_ResponseBody.Lines.Text := RESTResponse.Content;
-      frm_Main.memo_ResponseBody.Lines.Add(S);
+      frmRestDebugger.memo_ResponseBody.Lines.Add(S);
 
       if LIntf.HasJSONResponse then
         SetLabel(RSInvalidRootElement)
@@ -106,31 +106,31 @@ begin
       // ButtonRootElement.Enabled := false;
     end;
 
-    frm_Main.memo_ResponseBody.Repaint;
+    frmRestDebugger.memo_ResponseBody.Repaint;
   end);
 end;
 
 procedure TfrmMainHelper.ConfigureHTTPConnection;
 begin
-  if frm_Main.cbProxy.IsChecked then
+  if frmRestDebugger.cbProxy.IsChecked then
   begin
-    frm_Main.RESTClient.ProxyServer   := frm_Main.edt_ProxyServer.Text;
-    frm_Main.RESTClient.ProxyPort     := Trunc(frm_Main.edt_ProxyPort.Value);
-    frm_Main.RESTClient.ProxyUsername := frm_Main.edt_ProxyUser.Text;
-    frm_Main.RESTClient.ProxyPassword := frm_Main.edt_ProxyPass.Text;
+    frmRestDebugger.RESTClient.ProxyServer   := frmRestDebugger.edt_ProxyServer.Text;
+    frmRestDebugger.RESTClient.ProxyPort     := Trunc(frmRestDebugger.edt_ProxyPort.Value);
+    frmRestDebugger.RESTClient.ProxyUsername := frmRestDebugger.edt_ProxyUser.Text;
+    frmRestDebugger.RESTClient.ProxyPassword := frmRestDebugger.edt_ProxyPass.Text;
   end
   else
   begin
-    frm_Main.RESTClient.ProxyServer   := EmptyStr;
-    frm_Main.RESTClient.ProxyPort     := 0;
-    frm_Main.RESTClient.ProxyUsername := EmptyStr;
-    frm_Main.RESTClient.ProxyPassword := EmptyStr;
+    frmRestDebugger.RESTClient.ProxyServer   := EmptyStr;
+    frmRestDebugger.RESTClient.ProxyPort     := 0;
+    frmRestDebugger.RESTClient.ProxyUsername := EmptyStr;
+    frmRestDebugger.RESTClient.ProxyPassword := EmptyStr;
   end;
 
-  if frm_Main.cbTimeout.IsChecked then
-    frm_Main.RESTRequest.Timeout := Trunc(frm_Main.edt_Timeout.Value)
+  if frmRestDebugger.cbTimeout.IsChecked then
+    frmRestDebugger.RESTRequest.Timeout := Trunc(frmRestDebugger.edt_Timeout.Value)
   else
-    frm_Main.RESTRequest.Timeout := 0;
+    frmRestDebugger.RESTRequest.Timeout := 0;
 end;
 
 procedure TfrmMainHelper.InitRequestMethodCombo;
@@ -210,73 +210,68 @@ begin
   case LSelectedMethod of
     amNONE:
       begin
-        edt_AuthUsername.Enabled := false;
-        edt_AuthUsernameKey.Enabled := false;
-        edt_AuthPassword.Enabled := false;
-        edt_AuthPasswordKey.Enabled := false;
-        edt_AuthClientID.Enabled := false;
-        edt_AuthClientSecret.Enabled := false;
-        edt_AuthAccessToken.Enabled := false;
-        edt_AuthClientSecret.Enabled := false;
-        edt_AuthRequestToken.Enabled := false;
-
-        btn_OAuthAssistant.Enabled := false;
+        edt_AuthUsername.Enabled     := False;
+        edt_AuthUsernameKey.Enabled  := False;
+        edt_AuthPassword.Enabled     := False;
+        edt_AuthPasswordKey.Enabled  := False;
+        edt_AuthClientID.Enabled     := False;
+        edt_AuthClientSecret.Enabled := False;
+        edt_AuthAccessToken.Enabled  := False;
+        edt_AuthClientSecret.Enabled := False;
+        edt_AuthRequestToken.Enabled := False;
+        btn_OAuthAssistant.Enabled   := False;
       end;
     amSIMPLE:
       begin
-        edt_AuthUsername.Enabled := true;
-        edt_AuthUsernameKey.Enabled := true;
-        edt_AuthPassword.Enabled := true;
-        edt_AuthPasswordKey.Enabled := true;
-        edt_AuthClientID.Enabled := false;
-        edt_AuthClientSecret.Enabled := false;
-        edt_AuthAccessToken.Enabled := false;
-        edt_AuthClientSecret.Enabled := false;
-        edt_AuthRequestToken.Enabled := false;
-
-        btn_OAuthAssistant.Enabled := false;
+        edt_AuthUsername.Enabled     := True;
+        edt_AuthUsernameKey.Enabled  := True;
+        edt_AuthPassword.Enabled     := True;
+        edt_AuthPasswordKey.Enabled  := True;
+        edt_AuthClientID.Enabled     := False;
+        edt_AuthClientSecret.Enabled := False;
+        edt_AuthAccessToken.Enabled  := False;
+        edt_AuthClientSecret.Enabled := False;
+        edt_AuthRequestToken.Enabled := False;
+        btn_OAuthAssistant.Enabled   := False;
       end;
     amBASIC:
       begin
-        edt_AuthUsername.Enabled := true;
-        edt_AuthUsernameKey.Enabled := false;
-        edt_AuthPassword.Enabled := true;
-        edt_AuthPasswordKey.Enabled := false;
-        edt_AuthClientID.Enabled := false;
-        edt_AuthClientSecret.Enabled := false;
-        edt_AuthAccessToken.Enabled := false;
-        edt_AuthClientSecret.Enabled := false;
-        edt_AuthRequestToken.Enabled := false;
-
-        btn_OAuthAssistant.Enabled := false;
+        edt_AuthUsername.Enabled     := True;
+        edt_AuthUsernameKey.Enabled  := False;
+        edt_AuthPassword.Enabled     := True;
+        edt_AuthPasswordKey.Enabled  := False;
+        edt_AuthClientID.Enabled     := False;
+        edt_AuthClientSecret.Enabled := False;
+        edt_AuthAccessToken.Enabled  := False;
+        edt_AuthClientSecret.Enabled := False;
+        edt_AuthRequestToken.Enabled := False;
+        btn_OAuthAssistant.Enabled   := False;
       end;
     amOAUTH:
       begin
-        edt_AuthUsername.Enabled := false;
-        edt_AuthUsernameKey.Enabled := false;
-        edt_AuthPassword.Enabled := false;
-        edt_AuthPasswordKey.Enabled := false;
-        edt_AuthClientID.Enabled := true;
-        edt_AuthClientSecret.Enabled := true;
-        edt_AuthAccessToken.Enabled := true;
-        edt_AuthClientSecret.Enabled := true;
-        edt_AuthRequestToken.Enabled := true;
-
-        btn_OAuthAssistant.Enabled := true;
+        edt_AuthUsername.Enabled     := False;
+        edt_AuthUsernameKey.Enabled  := False;
+        edt_AuthPassword.Enabled     := False;
+        edt_AuthPasswordKey.Enabled  := False;
+        edt_AuthClientID.Enabled     := True;
+        edt_AuthClientSecret.Enabled := True;
+        edt_AuthAccessToken.Enabled  := True;
+        edt_AuthClientSecret.Enabled := True;
+        edt_AuthRequestToken.Enabled := True;
+        btn_OAuthAssistant.Enabled   := True;
       end;
     amOAUTH2:
       begin
-        edt_AuthUsername.Enabled := false;
-        edt_AuthUsernameKey.Enabled := false;
-        edt_AuthPassword.Enabled := false;
-        edt_AuthPasswordKey.Enabled := false;
-        edt_AuthClientID.Enabled := true;
-        edt_AuthClientSecret.Enabled := true;
-        edt_AuthAccessToken.Enabled := true;
-        edt_AuthClientSecret.Enabled := true;
-        edt_AuthRequestToken.Enabled := true;
-
-        btn_OAuthAssistant.Enabled := true;
+        edt_AuthUsername.Enabled     := False;
+        edt_AuthUsernameKey.Enabled  := False;
+        edt_AuthPassword.Enabled     := False;
+        edt_AuthPasswordKey.Enabled  := False;
+        edt_AuthClientID.Enabled     := True;
+        edt_AuthClientSecret.Enabled := True;
+        edt_AuthAccessToken.Enabled  := True;
+        edt_AuthClientSecret.Enabled := True;
+        edt_AuthRequestToken.Enabled := True;
+        btn_OAuthAssistant.Enabled   := True;
       end;
   end;
 end;
@@ -326,12 +321,12 @@ end;
 procedure TfrmMainHelper.DoAddCustomParameter;
 var
   LParameter: TRESTRequestParameter;
-  LDialog: Tfrm_CustomHeaderDlg;
+  LDialog: TfrmRequestParams;
   LKind: TRESTRequestParameterKind;
 begin
   self.DoFetchRequestParamsFromControls;
 
-  LDialog := Tfrm_CustomHeaderDlg.Create(self, NIL);
+  LDialog := TfrmRequestParams.Create(self, NIL);
   try
     if (LDialog.ShowModal = mrOK) then
     begin
@@ -424,7 +419,7 @@ end;
 procedure TfrmMainHelper.DoEditCustomParameter;
 var
   LParameter: TRESTRequestParameter;
-  LDialog: Tfrm_CustomHeaderDlg;
+  LDialog: TfrmRequestParams;
 begin
   if (lb_CustomParameters.ItemIndex < 0) then
   begin
@@ -436,7 +431,7 @@ begin
 
   LParameter := FRESTParams.CustomParams.ParameterByIndex(lb_CustomParameters.ItemIndex);
 
-  LDialog := Tfrm_CustomHeaderDlg.Create(self, LParameter);
+  LDialog := TfrmRequestParams.Create(self, LParameter);
   try
     if (LDialog.ShowModal = mrOK) then
     begin

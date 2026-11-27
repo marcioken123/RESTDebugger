@@ -1,4 +1,4 @@
-{*******************************************************}
+﻿{*******************************************************}
 {                                                       }
 {             Delphi REST Client Framework              }
 {                                                       }
@@ -72,7 +72,7 @@ var
 implementation
 
 uses
-  uMain_frm,
+  ufrmRestDebugger,
   provider.OSUtils,
   REST.Types,
   REST.Utils,
@@ -103,19 +103,19 @@ end;
 
 procedure Tfrm_OAuth2.ConfigureProxyServer(AClient: TCustomRESTClient);
 begin
-  if frm_Main.cbProxy.IsChecked then
+  if frmRestDebugger.cbProxy.IsChecked then
   begin
-    AClient.ProxyServer := frm_Main.edt_ProxyServer.Text;
-    AClient.ProxyPort := Trunc(frm_Main.edt_ProxyPort.Value);
-    AClient.ProxyUsername := frm_Main.edt_ProxyUser.Text;
-    AClient.ProxyPassword := frm_Main.edt_ProxyPass.Text;
+    AClient.ProxyServer := frmRestDebugger.edt_ProxyServer.Text;
+    AClient.ProxyPort := Trunc(frmRestDebugger.edt_ProxyPort.Value);
+    AClient.ProxyUsername := frmRestDebugger.edt_ProxyUser.Text;
+    AClient.ProxyPassword := frmRestDebugger.edt_ProxyPass.Text;
   end
   else
   begin
-    AClient.ProxyServer := '';
+    AClient.ProxyServer := EmptyStr;
     AClient.ProxyPort := 0;
-    AClient.ProxyUsername := '';
-    AClient.ProxyPassword := '';
+    AClient.ProxyUsername := EmptyStr;
+    AClient.ProxyPassword := EmptyStr;
   end;
 end;
 
@@ -128,12 +128,12 @@ begin
   /// (1) an auth-endpoint
   /// (2) a client-id
 
-  if (edt_OAuth2AuthEndpoint.Text = '') then
+  if (edt_OAuth2AuthEndpoint.Text = EmptyStr) then
   begin
     MessageDlg(RSProvideAuthEndPoint, TMsgDlgType.mtError, [TMsgDlgBtn.mbOK], 0);
     EXIT;
   end;
-  if (edt_OAuth2ClientID.Text = '') then
+  if (edt_OAuth2ClientID.Text = EmptyStr) then
   begin
     MessageDlg(RSProvideClientID, TMsgDlgType.mtError, [TMsgDlgBtn.mbOK], 0);
     EXIT;
@@ -148,7 +148,7 @@ begin
   else
     LURL := LURL + '&response_type=' + OAuth2ResponseTypeToString(DefaultOAuth2ResponseType);
 
-  if (edt_OAuth2RedirectEndpoint.Text <> '') then
+  if (edt_OAuth2RedirectEndpoint.Text <> EmptyStr) then
     LURL := LURL + '&redirect_uri=' + URIEncode(edt_OAuth2RedirectEndpoint.Text);
   if (edt_OAuth2Scope.Text <> '') then
     LURL := LURL + '&scope=' +URIEncode(edt_OAuth2Scope.Text);
@@ -169,19 +169,19 @@ begin
   /// (3) a client-secret
   /// (4) an auth-code (from step #1)
 
-  if (edt_OAuth2AuthCode.Text = '') then
+  if (edt_OAuth2AuthCode.Text = EmptyStr) then
   begin
     MessageDlg(RSProvideAuthCode, TMsgDlgType.mtError, [TMsgDlgBtn.mbOK], 0);
     Exit;
   end;
 
-  if (edt_OAuth2AccessTokenEndpoint.Text = '') then
+  if (edt_OAuth2AccessTokenEndpoint.Text = EmptyStr) then
   begin
     MessageDlg(RSProvideTokenEndPoint, TMsgDlgType.mtError, [TMsgDlgBtn.mbOK], 0);
     Exit;
   end;
 
-  if (edt_OAuth2ClientID.Text = '') OR (edt_OAuth2ClientSecret.Text = '') then
+  if (edt_OAuth2ClientID.Text = EmptyStr) OR (edt_OAuth2ClientSecret.Text = EmptyStr) then
   begin
     MessageDlg(RSProvideClientIDAndClientSecret, TMsgDlgType.mtError, [TMsgDlgBtn.mbOK], 0);
     Exit;
@@ -201,13 +201,13 @@ begin
     LRequest.AddParameter('client_secret', edt_OAuth2ClientSecret.Text);
     LRequest.AddParameter('grant_type', 'authorization_code');
 
-    if (edt_OAuth2RedirectEndpoint.Text <> '') then
+    if (edt_OAuth2RedirectEndpoint.Text <> EmptyStr) then
       LRequest.AddParameter('redirect_uri', edt_OAuth2RedirectEndpoint.Text);
 
     LRequest.Execute;
     if (LRequest.Response.StatusCode = 200) then
     begin
-      edt_OAuth2AuthCode.Text := '';
+      edt_OAuth2AuthCode.Text := EmptyStr;
       if LRequest.Response.GetSimpleValue('access_token', LValue) then
         edt_OAuth2AccessToken.Text := LValue;
     end;

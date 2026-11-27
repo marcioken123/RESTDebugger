@@ -16,7 +16,7 @@ implementation
 
 uses
 {$IFDEF MSWINDOWS}
-  Winapi.ShellAPI, Winapi.Windows;
+  Winapi.ShellAPI, Winapi.Windows, System.SysUtils;
 {$ENDIF MSWINDOWS}
 {$IFDEF POSIX}
 Posix.Stdlib;
@@ -25,7 +25,7 @@ Posix.Stdlib;
 procedure OSExecute(const ACommand: string);
 begin
 {$IFDEF MSWINDOWS}
-  ShellExecute(0, 'OPEN', PChar(ACommand), '', '', SW_SHOWNORMAL);
+  ShellExecute(0, 'OPEN', PChar(ACommand), PChar(EmptyStr), PChar(EmptyStr), SW_SHOWNORMAL);
 {$ENDIF MSWINDOWS}
 {$IFDEF POSIX}
   _system(PAnsiChar('open ' + AnsiString(ACommand)));

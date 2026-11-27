@@ -1,4 +1,4 @@
-unit controller.Historico;
+ï»¿unit controller.Historico;
 
 interface
 
@@ -11,7 +11,7 @@ implementation
 uses
   untLog,
   System.SysUtils,
-  uMain_frm,
+  ufrmRestDebugger,
   FireDAC.Stan.Intf;
 
 function CarregarHistorico: Boolean;
@@ -19,12 +19,12 @@ begin
   try
     try
       if FileExists(StringReplace(ParamStr(0), '.exe', '.history.log', [])) then
-        frm_Main.fmtHistorico.LoadFromFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
+        frmRestDebugger.fmtHistorico.LoadFromFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
 
-      TLog.MyLog('Histórico carregado com sucesso.', nil, 0, False, TCriticalLog.tlINFO);
+      TLog.MyLog('Histï¿½rico carregado com sucesso.', nil, 0, False, TCriticalLog.tlINFO);
     except
       on E: Exception do
-        TLog.MyLog('Erro ao carregar histórico.' + E.Message, nil, 0, False, TCriticalLog.tlERROR);
+        TLog.MyLog('Erro ao carregar histï¿½rico.' + E.Message, nil, 0, False, TCriticalLog.tlERROR);
     end;
   finally
 
@@ -35,12 +35,12 @@ function SalvarHistorico: Boolean;
 begin
   try
     try
-      frm_Main.fmtHistorico.SaveToFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
+      frmRestDebugger.fmtHistorico.SaveToFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
 
-      TLog.MyLog('Histórico salvo com sucesso.', nil, 0, False, TCriticalLog.tlINFO);
+      TLog.MyLog('Histï¿½rico salvo com sucesso.', nil, 0, False, TCriticalLog.tlINFO);
     except
       on E: Exception do
-        TLog.MyLog('Erro ao salvar histórico.' + E.Message, nil, 0, False, TCriticalLog.tlERROR);
+        TLog.MyLog('Erro ao salvar histï¿½rico.' + E.Message, nil, 0, False, TCriticalLog.tlERROR);
     end;
   finally
 
@@ -52,21 +52,21 @@ begin
   try
     try
       if FileExists(StringReplace(ParamStr(0), '.exe', '.history.log', [])) then
-        frm_Main.fmtHistorico.LoadFromFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
+        frmRestDebugger.fmtHistorico.LoadFromFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
 
-      frm_Main.fmtHistorico.Append;
-      frm_Main.fmtHistoricoDATAHORA.AsDateTime := Now;
-      frm_Main.fmtHistoricoID_REQUEST.AsInteger := ID;
-      frm_Main.fmtHistoricoHEADER.AsString := Header;
-      frm_Main.fmtHistoricoRESPONSE.AsString := Response;
-      frm_Main.fmtHistoricoSTATUSCODE.AsInteger := StatusCode;
-      frm_Main.fmtHistorico.Post;
-      frm_Main.fmtHistorico.SaveToFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
+      frmRestDebugger.fmtHistorico.Append;
+      frmRestDebugger.fmtHistoricoDATAHORA.AsDateTime := Now;
+      frmRestDebugger.fmtHistoricoID_REQUEST.AsInteger := ID;
+      frmRestDebugger.fmtHistoricoHEADER.AsString := Header;
+      frmRestDebugger.fmtHistoricoRESPONSE.AsString := Response;
+      frmRestDebugger.fmtHistoricoSTATUSCODE.AsInteger := StatusCode;
+      frmRestDebugger.fmtHistorico.Post;
+      frmRestDebugger.fmtHistorico.SaveToFile(StringReplace(ParamStr(0), '.exe', '.history.log', []), sfJSON);
 
-      TLog.MyLog('Histórico salvo com sucesso.', nil, 0, False, TCriticalLog.tlINFO);
+      TLog.MyLog('Histï¿½rico salvo com sucesso.', nil, 0, False, TCriticalLog.tlINFO);
     except
       on E: Exception do
-        TLog.MyLog('Erro ao salvar histórico.' + E.Message, nil, 0, False, TCriticalLog.tlERROR);
+        TLog.MyLog('Erro ao salvar histï¿½rico.' + E.Message, nil, 0, False, TCriticalLog.tlERROR);
     end;
   finally
 

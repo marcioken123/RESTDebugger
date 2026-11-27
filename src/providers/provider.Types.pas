@@ -92,24 +92,20 @@ type
     property ClientSecret: string read FClientSecret write FClientSecret;
     property AuthCode: string read FAuthCode write FAuthCode;
     property AccessToken: string read FAccessToken write FAccessToken;
-    property AccessTokenSecret: string read FAccessTokenSecret write FAccessTokenSecret;
-    property RequestToken: string read FRequestToken write FRequestToken;
-    property RequestTokenSecret: string read FRequestTokenSecret write FRequestTokenSecret;
-    property RefreshToken: string read FRefreshToken write FRefreshToken;
-    property OAuth1SignatureMethod: string read FOAuth1SignatureMethod write FOAuth1SignatureMethod;
-    property OAuth2ResponseType: string read FOAuth2ResponseType write FOAuth2ResponseType;
-
-    property EndpointAuth: string read FEndpointAuth write FEndpointAuth;
-    property EndpointAccessToken: string read FEndpointAccessToken write FEndpointAccessToken;
-    property EndpointRequestToken: string read FEndpointRequestToken write FEndpointRequestToken;
-    property EndpointRedirect: string read FEndpointRedirect write FEndpointRedirect;
-
-    property AuthScope: string read FAuthScope write FAuthScope;
-
-    property CustomBody: TMemoryStream read FCustomBody;
-    property CustomParams: TRESTRequestParameterList read FCustomParams;
-
-    property DataSetView: Integer read FDataSetView write FDataSetView;
+    property AccessTokenSecret     : string read FAccessTokenSecret write FAccessTokenSecret;
+    property RequestToken          : string read FRequestToken write FRequestToken;
+    property RequestTokenSecret    : string read FRequestTokenSecret write FRequestTokenSecret;
+    property RefreshToken          : string read FRefreshToken write FRefreshToken;
+    property OAuth1SignatureMethod : string read FOAuth1SignatureMethod write FOAuth1SignatureMethod;
+    property OAuth2ResponseType    : string read FOAuth2ResponseType write FOAuth2ResponseType;
+    property EndpointAuth          : string read FEndpointAuth write FEndpointAuth;
+    property EndpointAccessToken   : string read FEndpointAccessToken write FEndpointAccessToken;
+    property EndpointRequestToken  : string read FEndpointRequestToken write FEndpointRequestToken;
+    property EndpointRedirect      : string read FEndpointRedirect write FEndpointRedirect;
+    property AuthScope             : string read FAuthScope write FAuthScope;
+    property CustomBody            : TMemoryStream read FCustomBody;
+    property CustomParams          : TRESTRequestParameterList read FCustomParams;
+    property DataSetView           : Integer read FDataSetView write FDataSetView;
   end;
 
   TRESTRequestParamsList = TList<TRESTRequestParams>;
@@ -259,37 +255,31 @@ end;
 
 procedure TRESTRequestParams.ResetToDefaults;
 begin
-  FURL := EmptyStr;
-  FResource := EmptyStr;
-  FMethod := DefaultRESTRequestMethod;
-
-  FContentType := EmptyStr;
-
+  FURL                   := EmptyStr;
+  FResource              := EmptyStr;
+  FMethod                := DefaultRESTRequestMethod;
+  FContentType           := EmptyStr;
   /// do NOT reset the proxy-settings!
-
-  FAuthMethod := DefaultRESTAuthMethod;
-  FAuthUsername := EmptyStr;
-  FAuthUsernameKey := EmptyStr;
-  FAuthPassword := EmptyStr;
-  FAuthPasswordKey := EmptyStr;
-
-  FClientID := EmptyStr;
-  FClientSecret := EmptyStr;
-  FAuthCode := EmptyStr;
-  FAccessToken := EmptyStr;
-  FAccessTokenSecret := EmptyStr;
-  FRequestToken := EmptyStr;
-  FRequestTokenSecret := EmptyStr;
-  FRefreshToken := EmptyStr;
+  FAuthMethod            := DefaultRESTAuthMethod;
+  FAuthUsername          := EmptyStr;
+  FAuthUsernameKey       := EmptyStr;
+  FAuthPassword          := EmptyStr;
+  FAuthPasswordKey       := EmptyStr;
+  FClientID              := EmptyStr;
+  FClientSecret          := EmptyStr;
+  FAuthCode              := EmptyStr;
+  FAccessToken           := EmptyStr;
+  FAccessTokenSecret     := EmptyStr;
+  FRequestToken          := EmptyStr;
+  FRequestTokenSecret    := EmptyStr;
+  FRefreshToken          := EmptyStr;
   FOAuth1SignatureMethod := EmptyStr;
-  FOAuth2ResponseType := EmptyStr;
-
-  FEndpointAuth := EmptyStr;
-  FEndpointAccessToken := EmptyStr;
-  FEndpointRequestToken := EmptyStr;
-  FEndpointRedirect := EmptyStr;
-
-  FAuthScope := EmptyStr;
+  FOAuth2ResponseType    := EmptyStr;
+  FEndpointAuth          := EmptyStr;
+  FEndpointAccessToken   := EmptyStr;
+  FEndpointRequestToken  := EmptyStr;
+  FEndpointRedirect      := EmptyStr;
+  FAuthScope             := EmptyStr;
 
   FCustomParams.Clear;
   FCustomBody.Clear;
@@ -299,40 +289,36 @@ end;
 
 procedure TRESTRequestParams.Assign(ASource: TRESTRequestParams);
 var
-  LParam: TRESTRequestParameter;
-  LParam2: TRESTRequestParameter;
-  LPosition: int64;
+  LParam    : TRESTRequestParameter;
+  LParam2   : TRESTRequestParameter;
+  LPosition : int64;
 begin
   Assert(Assigned(ASource));
 
-  FMethod := ASource.Method;
-  FURL := ASource.URL;
-  FResource := ASource.Resource;
-  FContentType := ASource.ContentType;
-
-  FAuthMethod := ASource.AuthMethod;
-  FAuthUsername := ASource.AuthUsername;
-  FAuthUsernameKey := ASource.AuthUsernameKey;
-  FAuthPassword := ASource.AuthPassword;
-  FAuthPasswordKey := ASource.AuthPasswordKey;
-
-  FClientID := ASource.ClientID;
-  FClientSecret := ASource.ClientSecret;
-  FAuthCode := ASource.AuthCode;
-  FAccessToken := ASource.AccessToken;
-  FAccessTokenSecret := ASource.AccessTokenSecret;
-  FRequestToken := ASource.RequestToken;
-  FRequestTokenSecret := ASource.RequestTokenSecret;
-  FRefreshToken := ASource.RefreshToken;
+  FMethod                := ASource.Method;
+  FURL                   := ASource.URL;
+  FResource              := ASource.Resource;
+  FContentType           := ASource.ContentType;
+  FAuthMethod            := ASource.AuthMethod;
+  FAuthUsername          := ASource.AuthUsername;
+  FAuthUsernameKey       := ASource.AuthUsernameKey;
+  FAuthPassword          := ASource.AuthPassword;
+  FAuthPasswordKey       := ASource.AuthPasswordKey;
+  FClientID              := ASource.ClientID;
+  FClientSecret          := ASource.ClientSecret;
+  FAuthCode              := ASource.AuthCode;
+  FAccessToken           := ASource.AccessToken;
+  FAccessTokenSecret     := ASource.AccessTokenSecret;
+  FRequestToken          := ASource.RequestToken;
+  FRequestTokenSecret    := ASource.RequestTokenSecret;
+  FRefreshToken          := ASource.RefreshToken;
   FOAuth1SignatureMethod := ASource.OAuth1SignatureMethod;
-  FOAuth2ResponseType := ASource.OAuth2ResponseType;
-
-  FEndpointAuth := ASource.EndpointAuth;
-  FEndpointAccessToken := ASource.EndpointAccessToken;
-  FEndpointRequestToken := ASource.EndpointRequestToken;
-  FEndpointRedirect := ASource.EndpointRedirect;
-
-  FAuthScope := ASource.AuthScope;
+  FOAuth2ResponseType    := ASource.OAuth2ResponseType;
+  FEndpointAuth          := ASource.EndpointAuth;
+  FEndpointAccessToken   := ASource.EndpointAccessToken;
+  FEndpointRequestToken  := ASource.EndpointRequestToken;
+  FEndpointRedirect      := ASource.EndpointRedirect;
+  FAuthScope             := ASource.AuthScope;
 
   FCustomParams.Clear;
   for LParam in ASource.CustomParams do
@@ -367,34 +353,34 @@ begin
 //  if FID = 0 then
 //    FID := CustomParams.;
 
-  LRoot.AddPair(TJSONPair.Create('id', TJSONNumber.Create(FID)));
-  LRoot.AddPair(TJSONPair.Create('method', TJSONString.Create(RESTRequestMethodToString(FMethod))));
-  LRoot.AddPair(TJSONPair.Create('url', TJSONString.Create(FURL)));
-  LRoot.AddPair(TJSONPair.Create('resource', TJSONString.Create(FResource)));
-  LRoot.AddPair(TJSONPair.Create('contenttype', TJSONString.Create(FContentType)));
+  LRoot.AddPair(TJSONPair.Create('id'                   , TJSONNumber.Create(FID)));
+  LRoot.AddPair(TJSONPair.Create('method'               , TJSONString.Create(RESTRequestMethodToString(FMethod))));
+  LRoot.AddPair(TJSONPair.Create('url'                  , TJSONString.Create(FURL)));
+  LRoot.AddPair(TJSONPair.Create('resource'             , TJSONString.Create(FResource)));
+  LRoot.AddPair(TJSONPair.Create('contenttype'          , TJSONString.Create(FContentType)));
 
   /// write auth-info as a object ("dictionary")
   LAuth := TJSONObject.Create;
-  LAuth.AddPair(TJSONPair.Create('method', TJSONString.Create(RESTAuthMethodToString(FAuthMethod))));
-  LAuth.AddPair(TJSONPair.Create('username', TJSONString.Create(FAuthUsername)));
-  LAuth.AddPair(TJSONPair.Create('passwordkey', TJSONString.Create(FAuthUsernameKey)));
-  LAuth.AddPair(TJSONPair.Create('password', TJSONString.Create(FAuthPassword)));
-  LAuth.AddPair(TJSONPair.Create('passwordkey', TJSONString.Create(FAuthPasswordKey)));
-  LAuth.AddPair(TJSONPair.Create('clientid', TJSONString.Create(FClientID)));
-  LAuth.AddPair(TJSONPair.Create('clientsecret', TJSONString.Create(FClientSecret)));
-  LAuth.AddPair(TJSONPair.Create('authcode', TJSONString.Create(FAuthCode)));
-  LAuth.AddPair(TJSONPair.Create('accesstoken', TJSONString.Create(FAccessToken)));
-  LAuth.AddPair(TJSONPair.Create('accesstokensecret', TJSONString.Create(FAccessTokenSecret)));
-  LAuth.AddPair(TJSONPair.Create('requesttoken', TJSONString.Create(FRequestToken)));
-  LAuth.AddPair(TJSONPair.Create('requesttokensecret', TJSONString.Create(FRequestTokenSecret)));
-  LAuth.AddPair(TJSONPair.Create('refreshtoken', TJSONString.Create(FRefreshToken)));
-  LAuth.AddPair(TJSONPair.Create('signaturemethod', TJSONString.Create(FOAuth1SignatureMethod)));
-  LAuth.AddPair(TJSONPair.Create('responsetype', TJSONString.Create(FOAuth2ResponseType)));
-  LAuth.AddPair(TJSONPair.Create('endpointauth', TJSONString.Create(FEndpointAuth)));
-  LAuth.AddPair(TJSONPair.Create('endpointaccesstoken', TJSONString.Create(FEndpointAccessToken)));
-  LAuth.AddPair(TJSONPair.Create('endpointrequesttoken', TJSONString.Create(FEndpointRequestToken)));
-  LAuth.AddPair(TJSONPair.Create('endpointredirect', TJSONString.Create(FEndpointRedirect)));
-  LAuth.AddPair(TJSONPair.Create('authscope', TJSONString.Create(FAuthScope)));
+  LAuth.AddPair(TJSONPair.Create('method'               , TJSONString.Create(RESTAuthMethodToString(FAuthMethod))));
+  LAuth.AddPair(TJSONPair.Create('username'             , TJSONString.Create(FAuthUsername)));
+  LAuth.AddPair(TJSONPair.Create('passwordkey'          , TJSONString.Create(FAuthUsernameKey)));
+  LAuth.AddPair(TJSONPair.Create('password'             , TJSONString.Create(FAuthPassword)));
+  LAuth.AddPair(TJSONPair.Create('passwordkey'          , TJSONString.Create(FAuthPasswordKey)));
+  LAuth.AddPair(TJSONPair.Create('clientid'             , TJSONString.Create(FClientID)));
+  LAuth.AddPair(TJSONPair.Create('clientsecret'         , TJSONString.Create(FClientSecret)));
+  LAuth.AddPair(TJSONPair.Create('authcode'             , TJSONString.Create(FAuthCode)));
+  LAuth.AddPair(TJSONPair.Create('accesstoken'          , TJSONString.Create(FAccessToken)));
+  LAuth.AddPair(TJSONPair.Create('accesstokensecret'    , TJSONString.Create(FAccessTokenSecret)));
+  LAuth.AddPair(TJSONPair.Create('requesttoken'         , TJSONString.Create(FRequestToken)));
+  LAuth.AddPair(TJSONPair.Create('requesttokensecret'   , TJSONString.Create(FRequestTokenSecret)));
+  LAuth.AddPair(TJSONPair.Create('refreshtoken'         , TJSONString.Create(FRefreshToken)));
+  LAuth.AddPair(TJSONPair.Create('signaturemethod'      , TJSONString.Create(FOAuth1SignatureMethod)));
+  LAuth.AddPair(TJSONPair.Create('responsetype'         , TJSONString.Create(FOAuth2ResponseType)));
+  LAuth.AddPair(TJSONPair.Create('endpointauth'         , TJSONString.Create(FEndpointAuth)));
+  LAuth.AddPair(TJSONPair.Create('endpointaccesstoken'  , TJSONString.Create(FEndpointAccessToken)));
+  LAuth.AddPair(TJSONPair.Create('endpointrequesttoken' , TJSONString.Create(FEndpointRequestToken)));
+  LAuth.AddPair(TJSONPair.Create('endpointredirect'     , TJSONString.Create(FEndpointRedirect)));
+  LAuth.AddPair(TJSONPair.Create('authscope'            , TJSONString.Create(FAuthScope)));
 
   // LRoot.AddPair(TJSONPair.Create('auth', SimpleEncryptStr(LAuth.ToString, AUTH_CRYPTO_VALUE)));
   LRoot.AddPair(TJSONPair.Create('auth', LAuth));
@@ -420,7 +406,6 @@ begin
   /// write custom body
   FCustomBody.Seek(0, soFromBeginning);
   LRoot.AddPair(TJSONPair.Create('body', TJSONString.Create(TIdEncoderMIME.EncodeStream(FCustomBody))));
-
   LAuth.AddPair(TJSONPair.Create('datasetview', TJSONNumber.Create(FDataSetView)));
 
   Result := LRoot;

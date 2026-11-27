@@ -145,11 +145,11 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="uMain_frm.pas">
-            <Form>frm_Main</Form>
+        <DCCReference Include="ufrmRestDebugger.pas">
+            <Form>frmRestDebugger</Form>
         </DCCReference>
-        <DCCReference Include="src\ufrmCustomHeaderDlg.pas">
-            <Form>frm_CustomHeaderDlg</Form>
+        <DCCReference Include="src\ufrmRequestParams.pas">
+            <Form>frmRequestParams</Form>
         </DCCReference>
         <DCCReference Include="src\providers\provider.Types.pas"/>
         <DCCReference Include="src\providers\provider.MRUList.pas"/>

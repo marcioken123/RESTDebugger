@@ -1,4 +1,4 @@
-unit ufrmListaAPIs;
+﻿unit ufrmListaAPIs;
 
 interface
 
@@ -37,7 +37,7 @@ var
 implementation
 
 uses
-  provider.Types, uMain_frm, REST.Types;
+  provider.Types, ufrmRestDebugger, REST.Types;
 
 {$R *.fmx}
 
@@ -47,7 +47,7 @@ var
 begin
   cdsRequestAPI.CreateDataSet;
 
-  for LItem IN frm_main.FMRUList.Items do
+  for LItem IN frmRestDebugger.FMRUList.Items do
   begin
     cdsRequestAPI.Append;
     cdsRequestAPIID.AsInteger := LItem.ID;

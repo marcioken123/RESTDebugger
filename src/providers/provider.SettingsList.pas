@@ -51,7 +51,7 @@ begin
 
   FFilename := AFilename;
 
-  if (FFilename <> '') AND FileExists(FFilename) then
+  if (FFilename <> EmptyStr) AND FileExists(FFilename) then
     LoadFromFile(FFilename);
 end;
 
@@ -103,12 +103,12 @@ begin
 
   Clear;
 
-  if (AFilename <> '') then
+  if (AFilename <> EmptyStr) then
     LFilename := AFilename
   else
     LFilename := FFilename;
 
-  if (LFilename = '') or not FileExists(LFilename) then
+  if (LFilename = EmptyStr) or not FileExists(LFilename) then
     Exit;
 
   LStream := TStringStream.Create;
@@ -141,12 +141,12 @@ var
   LJSONObject: TJSONObject;
 begin
 
-  if (AFilename <> '') then
+  if (AFilename <> EmptyStr) then
     LFilename := AFilename
   else
     LFilename := FFilename;
 
-  if (LFilename = '') then
+  if (LFilename = EmptyStr) then
     Exit;
 
   LRoot := TJSONArray.Create;

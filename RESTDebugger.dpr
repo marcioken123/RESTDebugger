@@ -1,4 +1,4 @@
-{*******************************************************}
+ï»¿{*******************************************************}
 {                                                       }
 {             Delphi REST Client Framework              }
 {                                                       }
@@ -10,8 +10,8 @@ program RESTDebugger;
 
 uses
   FMX.Forms,
-  uMain_frm in 'uMain_frm.pas' {frm_Main},
-  ufrmCustomHeaderDlg in 'src\ufrmCustomHeaderDlg.pas' {frm_CustomHeaderDlg},
+  ufrmRestDebugger in 'ufrmRestDebugger.pas' {frmRestDebugger},
+  ufrmRequestParams in 'src\ufrmRequestParams.pas' {frmRequestParams},
   provider.Types in 'src\providers\provider.Types.pas',
   provider.MRUList in 'src\providers\provider.MRUList.pas',
   ufrmWait in 'src\ufrmWait.pas' {frmWait},
@@ -38,12 +38,12 @@ begin
   TLog.MyLogTemp(EmptyStr, nil, 0, False, TCriticalLog.tlINFO);
   TLog.MyLogTemp(EmptyStr, nil, 0, False, TCriticalLog.tlINFO);
   TLog.MyLogTemp('***********************************************', nil, 0, False, TCriticalLog.tlINFO);
-  TLog.MyLogTemp('Inicialização do REST Debugger', nil, 0, False, TCriticalLog.tlINFO);
+  TLog.MyLogTemp('Inicializaï¿½ï¿½o do REST Debugger', nil, 0, False, TCriticalLog.tlINFO);
 
   Application.Initialize;
 
   Application.OnException := tLog.MyException;
-  Application.CreateForm(Tfrm_Main, frm_Main);
+  Application.CreateForm(TfrmRestDebugger, frmRestDebugger);
   Application.CreateForm(TdmRestDebugger, dmRestDebugger);
   Application.Run;
 end.

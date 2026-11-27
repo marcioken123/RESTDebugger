@@ -109,7 +109,7 @@ begin
 //  if not WaitEnabled then
 //    Exit;
 
-  if AMessage <> '' then
+  if AMessage <> EmptyStr then
     Instance.LabelStatus.Text := AMessage;
 
   Instance.Show;

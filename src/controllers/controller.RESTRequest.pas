@@ -1,4 +1,4 @@
-unit controller.RESTRequest;
+﻿unit controller.RESTRequest;
 
 interface
 
@@ -15,7 +15,7 @@ uses
   controller.Historico,
   untLog,
   ufrmWait,
-  uMain_frm,
+  ufrmRestDebugger,
   FireDAC.Stan.Intf;
 
 procedure DoExecuteRequest(RESTRequest: tRESTRequest);
@@ -25,16 +25,16 @@ begin
   var
     LCont: Integer;
   begin
-    for LCont := 0 to Trunc(frm_Main.edt_Tentativas.Value) do
+    for LCont := 0 to Trunc(frmRestDebugger.edt_Tentativas.Value) do
     begin
       TThread.Synchronize(nil,
       procedure
       begin
         TLog.MyLogTemp('IntegracaoAPI (Enviando). ' +
                        'Tentativa: "' + IntToStr(1) + '" | ' +
-                       'Url: "'       + frm_Main.RESTClient.BaseURL + '" | ' +
-                       'Metodo: "'    + frm_Main.cmb_RequestMethod.Selected.Text + '"'+
-                       'ConteudoEnviado: "' + frm_Main.memo_RequestBody.Text + '"',
+                       'Url: "'       + frmRestDebugger.RESTClient.BaseURL + '" | ' +
+                       'Metodo: "'    + frmRestDebugger.cmb_RequestMethod.Selected.Text + '"'+
+                       'ConteudoEnviado: "' + frmRestDebugger.memo_RequestBody.Text + '"',
                        nil, 0, False, TCriticalLog.tlINFO);
       end);
 
@@ -47,18 +47,18 @@ begin
           begin
             TLog.MyLogTemp('IntegracaoAPI (Resultado Ok). ' +
                            'Tentativa: "'        + IntToStr(1) + '" | ' +
-                           'Url: "'              + frm_Main.cmb_RequestURL.Text       + '" | ' +
-                           'Metodo: "'           + frm_Main.cmb_RequestMethod.Selected.Text + '" | ' +
-                           'ConteudoRecebido: "' + frm_Main.memo_ResponseBody.Text    + '" | ' ,
+                           'Url: "'              + frmRestDebugger.cmb_RequestURL.Text       + '" | ' +
+                           'Metodo: "'           + frmRestDebugger.cmb_RequestMethod.Selected.Text + '" | ' +
+                           'ConteudoRecebido: "' + frmRestDebugger.memo_ResponseBody.Text    + '" | ' ,
                            //'HttpStatusCode: "'   + LStatusCode               + '" | ' +
                            //'TempoDecorrido: "'   + LTempoDecorrido.ToString  + '"',
                            nil, 0, False, TCriticalLog.tlINFO);
           end);
-          //frm_Main.DoDisplayHTTPResponse(RESTRequest, frm_Main.RESTClient, frm_Main.RESTResponse);
+          //frmRestDebugger.DoDisplayHTTPResponse(RESTRequest, frmRestDebugger.RESTClient, frmRestDebugger.RESTResponse);
 
           /// add the current request to the MRU-list
-          frm_Main.DoAddToMRUList(frm_Main.FRESTParams);
-          frm_Main.RestoreGridColumnWidths;
+          frmRestDebugger.DoAddToMRUList(frmRestDebugger.FRESTParams);
+          frmRestDebugger.RestoreGridColumnWidths;
         except
 //          on E: TRESTResponseDataSetAdapter.EJSONValueError do
 //          begin
@@ -73,9 +73,9 @@ begin
             TThread.Synchronize(nil,
             procedure
             begin
-              frm_Main.memo_ResponseBody.Text := E.Message;
+              frmRestDebugger.memo_ResponseBody.Text := E.Message;
               TWait.Done;
-              frm_Main.tc_Response.ActiveTab := frm_Main.ti_Response_Body;
+              frmRestDebugger.tc_Response.ActiveTab := frmRestDebugger.ti_Response_Body;
             end);
           end;
         end;
@@ -85,12 +85,12 @@ begin
         begin
           PlaySound('notification', 0, SND_ASYNC);
           TWait.Done;
-          frm_Main.tc_Response.ActiveTab := frm_Main.ti_Response_Body;
-          frm_Main.DoDisplayHTTPResponse(RESTRequest, frm_Main.RESTClient, frm_Main.RESTResponse);
-          SalvarHistorico(frm_Main.FRESTParams.Id,
-                          frm_Main.memo_ResponseHeader.Text,
-                          frm_Main.memo_ResponseBody.Text,
-                          frm_Main.RESTResponse.StatusCode);
+          frmRestDebugger.tc_Response.ActiveTab := frmRestDebugger.ti_Response_Body;
+          frmRestDebugger.DoDisplayHTTPResponse(RESTRequest, frmRestDebugger.RESTClient, frmRestDebugger.RESTResponse);
+          SalvarHistorico(frmRestDebugger.FRESTParams.Id,
+                          frmRestDebugger.memo_ResponseHeader.Text,
+                          frmRestDebugger.memo_ResponseBody.Text,
+                          frmRestDebugger.RESTResponse.StatusCode);
        end);
       end;
     end;

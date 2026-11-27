@@ -1,4 +1,4 @@
-{*******************************************************}
+﻿{*******************************************************}
 {                                                       }
 {             Delphi REST Client Framework              }
 {                                                       }
@@ -72,7 +72,7 @@ var
 implementation
 
 uses
-  uMain_frm,
+  ufrmRestDebugger,
   uOSUtils,
   REST.Types,
   REST.Utils,
@@ -103,12 +103,12 @@ end;
 
 procedure Tfrm_OAuth2.ConfigureProxyServer(AClient: TCustomRESTClient);
 begin
-  if frm_Main.cbProxy.IsChecked then
+  if frmRestDebugger.cbProxy.IsChecked then
   begin
-    AClient.ProxyServer := frm_Main.edt_ProxyServer.Text;
-    AClient.ProxyPort := Trunc(frm_Main.edt_ProxyPort.Value);
-    AClient.ProxyUsername := frm_Main.edt_ProxyUser.Text;
-    AClient.ProxyPassword := frm_Main.edt_ProxyPass.Text;
+    AClient.ProxyServer := frmRestDebugger.edt_ProxyServer.Text;
+    AClient.ProxyPort := Trunc(frmRestDebugger.edt_ProxyPort.Value);
+    AClient.ProxyUsername := frmRestDebugger.edt_ProxyUser.Text;
+    AClient.ProxyPassword := frmRestDebugger.edt_ProxyPass.Text;
   end
   else
   begin

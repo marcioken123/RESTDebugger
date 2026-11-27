@@ -1,4 +1,4 @@
-{*******************************************************}
+﻿{*******************************************************}
 {                                                       }
 {             Delphi REST Client Framework              }
 {                                                       }
@@ -75,7 +75,7 @@ var
 implementation
 
 uses
-  uMain_frm,
+  ufrmRestDebugger,
   provider.OSUtils,
   REST.Types,
   System.StrUtils,
@@ -105,19 +105,19 @@ end;
 
 procedure Tfrm_OAuth1.DoGetAcessToken;
 var
-  LOAuth1: TCustomAuthenticator;
-  LClient: TRESTClient;
-  LRequest: TRESTRequest;
-  LToken: string;
+  LOAuth1  : TCustomAuthenticator;
+  LClient  : TRESTClient;
+  LRequest : TRESTRequest;
+  LToken   : string;
 begin
   LOAuth1 := TOAuth1Authenticator.Create(NIL);
   with (LOAuth1 AS TOAuth1Authenticator) do
   begin
-    SigningClass := TOAuth1SignatureMethod_HMAC_SHA1.Create;
-    ConsumerKey := edt_OAuth1ClientID.Text;
-    ConsumerSecret := edt_OAuth1ClientSecret.Text;
+    SigningClass      := TOAuth1SignatureMethod_HMAC_SHA1.Create;
+    ConsumerKey       := edt_OAuth1ClientID.Text;
+    ConsumerSecret    := edt_OAuth1ClientSecret.Text;
     // yes- in this step we do use the request-token as access-token
-    AccessToken := edt_OAuth1RequestToken.Text;
+    AccessToken       := edt_OAuth1RequestToken.Text;
     AccessTokenSecret := edt_OAuth1RequestTokenSecret.Text;
   end;
 
@@ -146,20 +146,20 @@ end;
 
 procedure Tfrm_OAuth1.DoGetRequestToken;
 var
-  LClient: TRESTClient;
-  LRequest: TRESTRequest;
-  LOAuth1: TOAuth1Authenticator;
-  LURL: string;
-  LToken: string;
+  LClient  : TRESTClient;
+  LRequest : TRESTRequest;
+  LOAuth1  : TOAuth1Authenticator;
+  LURL     : string;
+  LToken   : string;
 begin
   /// step #1, get request-token
 
   LOAuth1 := TOAuth1Authenticator.Create(NIL);
   with (LOAuth1 AS TOAuth1Authenticator) do
   begin
-    SigningClass := TOAuth1SignatureMethod_HMAC_SHA1.Create;
-    ConsumerKey := edt_OAuth1ClientID.Text;
-    ConsumerSecret := edt_OAuth1ClientSecret.Text;
+    SigningClass     := TOAuth1SignatureMethod_HMAC_SHA1.Create;
+    ConsumerKey      := edt_OAuth1ClientID.Text;
+    ConsumerSecret   := edt_OAuth1ClientSecret.Text;
     CallbackEndpoint := edt_OAuth1RedirectEndpoint.Text;
   end;
   try
@@ -169,7 +169,7 @@ begin
 
     LRequest := TRESTRequest.Create(nil);
     LRequest.Method := TRESTRequestMethod.rmPOST;
-    LRequest.Resource := '';
+    LRequest.Resource := EmptyStr;
 
     LRequest.Client := LClient;
     LRequest.Execute;
@@ -186,7 +186,7 @@ begin
     FreeAndNil(LClient);
   end;
 
-  if (edt_OAuth1RequestToken.Text = '') then
+  if (edt_OAuth1RequestToken.Text = EmptyStr) then
   begin
     ShowMessage(RSCannotProceedWithoutRequest);
     EXIT;
@@ -228,28 +228,28 @@ end;
 
 procedure Tfrm_OAuth1.PushParamsToControls(const AParams: TRESTRequestParams);
 begin
-  edt_OAuth1AuthEndpoint.Text:= AParams.EndpointAuth;
-  edt_OAuth1AccessTokenEndpoint.Text:= AParams.EndpointAccessToken;
-  edt_OAuth1RequestTokentEndpoint.Text:= AParams.EndpointRequestToken;
-  edt_OAuth1RedirectEndpoint.Text:= AParams.EndpointRedirect;
+  edt_OAuth1AuthEndpoint.Text          := AParams.EndpointAuth;
+  edt_OAuth1AccessTokenEndpoint.Text   := AParams.EndpointAccessToken;
+  edt_OAuth1RequestTokentEndpoint.Text := AParams.EndpointRequestToken;
+  edt_OAuth1RedirectEndpoint.Text      := AParams.EndpointRedirect;
 
-  edt_OAuth1AuthCode.Text:= AParams.AuthCode;
-  edt_OAuth1AccessToken.Text:= AParams.AccessToken;
-  edt_OAuth1AccessTokenSecret.Text:= AParams.AccessTokenSecret;
-  edt_OAuth1RequestToken.Text:= AParams.RequestToken;
-  edt_OAuth1RequestTokenSecret.Text:= AParams.RequestTokenSecret;
+  edt_OAuth1AuthCode.Text              := AParams.AuthCode;
+  edt_OAuth1AccessToken.Text           := AParams.AccessToken;
+  edt_OAuth1AccessTokenSecret.Text     := AParams.AccessTokenSecret;
+  edt_OAuth1RequestToken.Text          := AParams.RequestToken;
+  edt_OAuth1RequestTokenSecret.Text    := AParams.RequestTokenSecret;
 
-  edt_OAuth1ClientID.Text:= AParams.ClientID;
-  edt_OAuth1ClientSecret.Text:= AParams.ClientSecret;
+  edt_OAuth1ClientID.Text              := AParams.ClientID;
+  edt_OAuth1ClientSecret.Text          := AParams.ClientSecret;
 
 
-  if (AParams.OAuth1SignatureMethod <> '') then
+  if (AParams.OAuth1SignatureMethod <> EmptyStr) then
   begin
     if (cmb_SigningClass.Items.IndexOf(AParams.OAuth1SignatureMethod) > -1) then
-      cmb_SigningClass.ItemIndex:= cmb_SigningClass.Items.IndexOf(AParams.OAuth1SignatureMethod)
+      cmb_SigningClass.ItemIndex := cmb_SigningClass.Items.IndexOf(AParams.OAuth1SignatureMethod)
     else
     begin
-      cmb_SigningClass.ItemIndex:= -1;
+      cmb_SigningClass.ItemIndex := -1;
       cmb_SigningClass.Text:= AParams.OAuth1SignatureMethod;
     end;
   end
@@ -259,8 +259,8 @@ begin
       cmb_SigningClass.ItemIndex:= cmb_SigningClass.Items.IndexOf(DefaultOAuth1SignatureClass.GetName)
     else
     begin
-      cmb_SigningClass.ItemIndex:= -1;
-      cmb_SigningClass.Text:= '';
+      cmb_SigningClass.ItemIndex := -1;
+      cmb_SigningClass.Text := EmptyStr;
     end;
   end;
 end;
@@ -284,19 +284,19 @@ end;
 
 procedure Tfrm_OAuth1.ConfigureProxyServer( AClient : TCustomRESTClient );
 begin
-  if frm_Main.cbProxy.IsChecked then
+  if frmRestDebugger.cbProxy.IsChecked then
   begin
-    AClient.ProxyServer := frm_Main.edt_ProxyServer.Text;
-    AClient.ProxyPort := Trunc(frm_Main.edt_ProxyPort.Value);
-    AClient.ProxyUsername := frm_Main.edt_ProxyUser.Text;
-    AClient.ProxyPassword := frm_Main.edt_ProxyPass.Text;
+    AClient.ProxyServer   := frmRestDebugger.edt_ProxyServer.Text;
+    AClient.ProxyPort     := Trunc(frmRestDebugger.edt_ProxyPort.Value);
+    AClient.ProxyUsername := frmRestDebugger.edt_ProxyUser.Text;
+    AClient.ProxyPassword := frmRestDebugger.edt_ProxyPass.Text;
   end
   else
   begin
-    AClient.ProxyServer := '';
-    AClient.ProxyPort := 0;
-    AClient.ProxyUsername := '';
-    AClient.ProxyPassword := '';
+    AClient.ProxyServer   := EmptyStr;
+    AClient.ProxyPort     := 0;
+    AClient.ProxyUsername := EmptyStr;
+    AClient.ProxyPassword := EmptyStr;
   end;
 end;
 

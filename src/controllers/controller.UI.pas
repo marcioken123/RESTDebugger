@@ -1,10 +1,10 @@
-unit controller.UI;
+﻿unit controller.UI;
 
 interface
 
 uses
   controller.MainForm,
-  uMain_frm,
+  ufrmRestDebugger,
   provider.Types,
   System.JSON,
   REST.Client,
@@ -17,13 +17,13 @@ procedure ConfigureHTTPConnection;
 implementation
 
 uses
-  System.Classes;
+  System.Classes, System.SysUtils;
 
 procedure DoClearRequest;
 begin
-  frm_Main.EditRootElement.Text := '';
-  frm_Main.FRESTParams.ResetToDefaults;
-  frm_Main.DoPushRequestParamsToControls;
+  frmRestDebugger.EditRootElement.Text := EmptyStr;
+  frmRestDebugger.FRESTParams.ResetToDefaults;
+  frmRestDebugger.DoPushRequestParamsToControls;
 end;
 
 procedure FillReponseContentMemo;
@@ -32,15 +32,15 @@ begin
   TThread.Synchronize(nil, procedure
     procedure SetLabel(const AValue: string);
     begin
-      frm_Main.LabelJson.Text := AValue;
-      frm_Main.LabelJsonTab.Text := AValue;
+      frmRestDebugger.LabelJson.Text := AValue;
+      frmRestDebugger.LabelJsonTab.Text := AValue;
     end;
   var
     LJson: TJSONValue;
     LIntf: IRESTResponseJSON;
     S: string;
   begin
-    LJson := frm_Main.RESTResponse.JSONValue;
+    LJson := frmRestDebugger.RESTResponse.JSONValue;
 
     if Assigned(LJson) then
     begin
@@ -50,16 +50,16 @@ begin
         S := Copy(S, 1, 200000) + ' ...';
 
       //memo_ResponseBody.Lines.Text := S;
-      frm_Main.memo_ResponseBody.Lines.Add(S);
+      frmRestDebugger.memo_ResponseBody.Lines.Add(S);
 
       SetLabel(RSContentIsValidJSON);
     end
     else
     begin
-      LIntf := frm_Main.RESTREsponse;
+      LIntf := frmRestDebugger.RESTREsponse;
       // pure text
       //memo_ResponseBody.Lines.Text := RESTResponse.Content;
-      frm_Main.memo_ResponseBody.Lines.Add(S);
+      frmRestDebugger.memo_ResponseBody.Lines.Add(S);
 
       if LIntf.HasJSONResponse then
         SetLabel(RSInvalidRootElement)
@@ -69,31 +69,31 @@ begin
       // ButtonRootElement.Enabled := false;
     end;
 
-    frm_Main.memo_ResponseBody.Repaint;
+    frmRestDebugger.memo_ResponseBody.Repaint;
   end);
 end;
 
 procedure ConfigureHTTPConnection;
 begin
-  if frm_Main.cbProxy.IsChecked then
+  if frmRestDebugger.cbProxy.IsChecked then
   begin
-    frm_Main.RESTClient.ProxyServer   := frm_Main.edt_ProxyServer.Text;
-    frm_Main.RESTClient.ProxyPort     := Trunc(frm_Main.edt_ProxyPort.Value);
-    frm_Main.RESTClient.ProxyUsername := frm_Main.edt_ProxyUser.Text;
-    frm_Main.RESTClient.ProxyPassword := frm_Main.edt_ProxyPass.Text;
+    frmRestDebugger.RESTClient.ProxyServer   := frmRestDebugger.edt_ProxyServer.Text;
+    frmRestDebugger.RESTClient.ProxyPort     := Trunc(frmRestDebugger.edt_ProxyPort.Value);
+    frmRestDebugger.RESTClient.ProxyUsername := frmRestDebugger.edt_ProxyUser.Text;
+    frmRestDebugger.RESTClient.ProxyPassword := frmRestDebugger.edt_ProxyPass.Text;
   end
   else
   begin
-    frm_Main.RESTClient.ProxyServer   := '';
-    frm_Main.RESTClient.ProxyPort     := 0;
-    frm_Main.RESTClient.ProxyUsername := '';
-    frm_Main.RESTClient.ProxyPassword := '';
+    frmRestDebugger.RESTClient.ProxyServer   := EmptyStr;
+    frmRestDebugger.RESTClient.ProxyPort     := 0;
+    frmRestDebugger.RESTClient.ProxyUsername := EmptyStr;
+    frmRestDebugger.RESTClient.ProxyPassword := EmptyStr;
   end;
 
-  if frm_Main.cbTimeout.IsChecked then
-    frm_Main.RESTRequest.Timeout := Trunc(frm_Main.edt_Timeout.Value)
+  if frmRestDebugger.cbTimeout.IsChecked then
+    frmRestDebugger.RESTRequest.Timeout := Trunc(frmRestDebugger.edt_Timeout.Value)
   else
-    frm_Main.RESTRequest.Timeout := 0;
+    frmRestDebugger.RESTRequest.Timeout := 0;
 end;
 
 end.
